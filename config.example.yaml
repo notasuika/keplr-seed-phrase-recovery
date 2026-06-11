@@ -1,0 +1,5 @@
+# Example configuration for keplr-seed-phrase
+# The CLI reads these values as defaults; flags override them.
+wordlist: ./words.txt
+search_limit: 5
+normalize_case: true
