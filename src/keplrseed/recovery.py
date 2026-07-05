@@ -8,3 +8,8 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Iterator, List, Optional, Sequence, Tuple
+
+VALID_LENGTHS = (12, 15, 18, 21, 24)
+CHECKSUM_BITS = {12: 4, 15: 5, 18: 6, 21: 7, 24: 8}
+WORD_COUNT = 2048
+
