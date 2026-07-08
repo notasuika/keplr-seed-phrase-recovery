@@ -10,3 +10,8 @@ from .recovery import (
     validate_phrase,
 )
 
+__all__ = [
+    "RecoveryError",
+    "Wordlist",
+    "find_missing_words",
+    "load_wordlist",
