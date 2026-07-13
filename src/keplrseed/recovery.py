@@ -13,3 +13,9 @@ VALID_LENGTHS = (12, 15, 18, 21, 24)
 CHECKSUM_BITS = {12: 4, 15: 5, 18: 6, 21: 7, 24: 8}
 WORD_COUNT = 2048
 
+
+class RecoveryError(ValueError):
+    """Raised when a wordlist or phrase cannot be processed."""
+
+
+@dataclass(frozen=True)
