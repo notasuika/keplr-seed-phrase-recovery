@@ -8,3 +8,9 @@ from keplrseed.recovery import (
     build_wordlist,
     find_missing_words,
     load_wordlist,
+    normalize_phrase,
+    repair_checksum,
+    validate_phrase,
+)
+
+
