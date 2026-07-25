@@ -15,3 +15,9 @@ __all__ = [
     "Wordlist",
     "find_missing_words",
     "load_wordlist",
+    "normalize_phrase",
+    "repair_checksum",
+    "validate_phrase",
+]
+
+__version__ = "1.0.0"
