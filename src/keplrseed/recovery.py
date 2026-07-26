@@ -19,3 +19,8 @@ class RecoveryError(ValueError):
 
 
 @dataclass(frozen=True)
+class Wordlist:
+    """A BIP39-style wordlist with deterministic index lookups."""
+
+    words: Tuple[str, ...]
+    index: dict
