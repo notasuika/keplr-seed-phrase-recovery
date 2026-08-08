@@ -13,3 +13,8 @@ Keplr Seed Phrase Recovery is an offline command line utility for repairing and 
 Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 ## Configuration
+
+The tool is configured entirely through command line flags and a wordlist path. Point `--wordlist` at a newline-delimited file containing exactly 2048 unique lowercase words in BIP39 order. Keep the file local and read-only; the recovery engine never writes to it.
+
+- `--wordlist PATH` selects the dictionary used for index lookups and candidate generation.
+- `--limit N` caps how many candidates the search subcommand prints.
