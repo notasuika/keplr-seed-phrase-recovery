@@ -23,3 +23,8 @@ The tool is configured entirely through command line flags and a wordlist path. 
 ## Usage
 
 <img src="docs/images/keplr-seed-windows-92a27e.jpg" width="700" alt="Keplr Seed Phrase Recovery Windows">
+
+<details><summary>Additional view</summary>
+
+<img src="docs/images/keplr-seed-linux-9e5bbb.jpg" width="650" alt="Keplr Seed Phrase Recovery Linux">
+
