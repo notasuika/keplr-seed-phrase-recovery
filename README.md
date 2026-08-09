@@ -18,3 +18,8 @@ The tool is configured entirely through command line flags and a wordlist path. 
 
 - `--wordlist PATH` selects the dictionary used for index lookups and candidate generation.
 - `--limit N` caps how many candidates the search subcommand prints.
+- Unknown words in a phrase are marked with `?` or `*`.
+
+## Usage
+
+<img src="docs/images/keplr-seed-windows-92a27e.jpg" width="700" alt="Keplr Seed Phrase Recovery Windows">
