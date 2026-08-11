@@ -24,3 +24,8 @@ class Wordlist:
 
     words: Tuple[str, ...]
     index: dict
+
+    def __len__(self) -> int:
+        return len(self.words)
+
+    def lookup(self, word: str) -> int:
