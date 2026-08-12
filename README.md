@@ -28,3 +28,8 @@ The tool is configured entirely through command line flags and a wordlist path. 
 
 <img src="docs/images/keplr-seed-linux-9e5bbb.jpg" width="650" alt="Keplr Seed Phrase Recovery Linux">
 
+<img src="docs/images/keplr-seed-macos-4d369e.jpg" width="640" alt="Keplr Seed Phrase Recovery macOS">
+
+</details>
+
+Validate a phrase before touching it:
