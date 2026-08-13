@@ -33,3 +33,8 @@ The tool is configured entirely through command line flags and a wordlist path. 
 </details>
 
 Validate a phrase before touching it:
+
+```
+keplr-seed-phrase --wordlist words.txt validate word1 word2 word3
+```
+
