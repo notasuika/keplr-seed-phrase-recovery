@@ -13,3 +13,9 @@ from .recovery import (
     validate_phrase,
 )
 
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="keplr-seed-phrase",
+        description="Offline BIP39 checksum repair, missing-word search and wordlist validation.",
+    )
