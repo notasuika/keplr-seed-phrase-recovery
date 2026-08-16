@@ -14,3 +14,8 @@ from keplrseed.recovery import (
 )
 
 
+def _synthetic_wordlist():
+    """Deterministic 2048-word list built from short stems, no embedded table."""
+    stems = ["alpha", "bravo", "cobalt", "delta", "ember", "flint", "gamma", "harbor"]
+    words = []
+    for stem in stems:
