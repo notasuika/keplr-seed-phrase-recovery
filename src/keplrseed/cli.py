@@ -19,3 +19,8 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="keplr-seed-phrase",
         description="Offline BIP39 checksum repair, missing-word search and wordlist validation.",
     )
+    parser.add_argument("--wordlist", required=True, help="path to a 2048-word newline-delimited list")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    validate = sub.add_parser("validate", help="check vocabulary and checksum of a phrase")
+    validate.add_argument("phrase", nargs="+", help="words of the phrase")
