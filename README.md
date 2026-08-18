@@ -38,3 +38,9 @@ Validate a phrase before touching it:
 keplr-seed-phrase --wordlist words.txt validate word1 word2 word3
 ```
 
+Repair the checksum while keeping the entropy bits intact:
+
+```
+keplr-seed-phrase --wordlist words.txt repair word1 word2 word3
+```
+
