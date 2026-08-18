@@ -24,3 +24,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     validate = sub.add_parser("validate", help="check vocabulary and checksum of a phrase")
     validate.add_argument("phrase", nargs="+", help="words of the phrase")
+
+    repair = sub.add_parser("repair", help="recompute checksum bits for a phrase")
+    repair.add_argument("phrase", nargs="+", help="words of the phrase")
+
+    search = sub.add_parser("search", help="fill one unknown word marked with ? or *")
