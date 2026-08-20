@@ -29,3 +29,8 @@ def _build_parser() -> argparse.ArgumentParser:
     repair.add_argument("phrase", nargs="+", help="words of the phrase")
 
     search = sub.add_parser("search", help="fill one unknown word marked with ? or *")
+    search.add_argument("phrase", nargs="+", help="words of the phrase with one marker")
+    search.add_argument("--limit", type=int, default=0, help="stop after N candidates (0 = all)")
+    return parser
+
+
