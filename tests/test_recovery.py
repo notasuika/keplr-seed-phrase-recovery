@@ -19,3 +19,8 @@ def _synthetic_wordlist():
     stems = ["alpha", "bravo", "cobalt", "delta", "ember", "flint", "gamma", "harbor"]
     words = []
     for stem in stems:
+        for n in range(256):
+            words.append("%s%03d" % (stem, n))
+    return words
+
+
