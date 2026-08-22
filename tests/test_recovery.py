@@ -24,3 +24,8 @@ def _synthetic_wordlist():
     return words
 
 
+def _phrase_for_entropy(entropy_bytes, wordlist):
+    bits = "".join(format(b, "08b") for b in entropy_bytes)
+    digest = hashlib.sha256(entropy_bytes).digest()
+    checksum_len = len(bits) // 32
+    full = bits + format(digest[0], "08b")[:checksum_len]
