@@ -29,3 +29,8 @@ def _phrase_for_entropy(entropy_bytes, wordlist):
     digest = hashlib.sha256(entropy_bytes).digest()
     checksum_len = len(bits) // 32
     full = bits + format(digest[0], "08b")[:checksum_len]
+    indices = [int(full[i : i + 11], 2) for i in range(0, len(full), 11)]
+    return [wordlist.words[i] for i in indices]
+
+
+class RecoveryTests(unittest.TestCase):
