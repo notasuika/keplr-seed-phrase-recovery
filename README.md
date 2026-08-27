@@ -44,3 +44,8 @@ Repair the checksum while keeping the entropy bits intact:
 keplr-seed-phrase --wordlist words.txt repair word1 word2 word3
 ```
 
+Search for one missing word:
+
+```
+keplr-seed-phrase --wordlist words.txt search word1 ? word3 --limit 5
+```
