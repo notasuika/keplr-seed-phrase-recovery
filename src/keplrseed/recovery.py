@@ -29,3 +29,8 @@ class Wordlist:
         return len(self.words)
 
     def lookup(self, word: str) -> int:
+        try:
+            return self.index[word]
+        except KeyError as exc:
+            raise RecoveryError("word not in wordlist: %s" % word) from exc
+
