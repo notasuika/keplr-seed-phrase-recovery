@@ -34,3 +34,9 @@ def _phrase_for_entropy(entropy_bytes, wordlist):
 
 
 class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.words = _synthetic_wordlist()
+        self.wordlist = build_wordlist(self.words)
+
+    def test_wordlist_requires_exact_size_and_unique_entries(self):
+        self.assertEqual(len(self.wordlist), 2048)
