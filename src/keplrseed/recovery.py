@@ -34,3 +34,8 @@ class Wordlist:
         except KeyError as exc:
             raise RecoveryError("word not in wordlist: %s" % word) from exc
 
+
+def load_wordlist(path: str) -> Wordlist:
+    """Load and validate a newline-delimited wordlist from ``path``."""
+    source = Path(path)
+    if not source.is_file():
