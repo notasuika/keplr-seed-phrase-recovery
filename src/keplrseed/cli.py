@@ -34,3 +34,8 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _emit(lines: List[str]) -> None:
+    for line in lines:
+        sys.stdout.write(line + "\n")
+
+
