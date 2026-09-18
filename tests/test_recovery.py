@@ -40,3 +40,8 @@ class RecoveryTests(unittest.TestCase):
 
     def test_wordlist_requires_exact_size_and_unique_entries(self):
         self.assertEqual(len(self.wordlist), 2048)
+        with self.assertRaises(RecoveryError):
+            build_wordlist(self.words[:100])
+        with self.assertRaises(RecoveryError):
+            build_wordlist(["alpha"] * 2048)
+
