@@ -44,3 +44,9 @@ def load_wordlist(path: str) -> Wordlist:
     words: List[str] = []
     for line in raw.splitlines():
         cleaned = line.strip().lower()
+        if cleaned:
+            words.append(cleaned)
+    return build_wordlist(words)
+
+
+def build_wordlist(words: Iterable[str]) -> Wordlist:
