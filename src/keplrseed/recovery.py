@@ -39,3 +39,8 @@ def load_wordlist(path: str) -> Wordlist:
     """Load and validate a newline-delimited wordlist from ``path``."""
     source = Path(path)
     if not source.is_file():
+        raise RecoveryError("wordlist file not found: %s" % path)
+    raw = source.read_text(encoding="utf-8")
+    words: List[str] = []
+    for line in raw.splitlines():
+        cleaned = line.strip().lower()
