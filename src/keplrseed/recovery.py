@@ -50,3 +50,8 @@ def load_wordlist(path: str) -> Wordlist:
 
 
 def build_wordlist(words: Iterable[str]) -> Wordlist:
+    """Build a wordlist from an iterable of words, enforcing BIP39 rules."""
+    items = [word.strip().lower() for word in words if word.strip()]
+    if len(items) != WORD_COUNT:
+        raise RecoveryError(
+            "wordlist must contain exactly %d words, found %d" % (WORD_COUNT, len(items))
