@@ -45,3 +45,8 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(RecoveryError):
             build_wordlist(["alpha"] * 2048)
 
+    def test_validate_and_repair_checksum(self):
+        phrase = _phrase_for_entropy(bytes(range(16)), self.wordlist)
+        self.assertEqual(len(phrase), 12)
+        self.assertTrue(validate_phrase(phrase, self.wordlist))
+
