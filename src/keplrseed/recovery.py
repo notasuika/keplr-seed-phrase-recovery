@@ -55,3 +55,8 @@ def build_wordlist(words: Iterable[str]) -> Wordlist:
     if len(items) != WORD_COUNT:
         raise RecoveryError(
             "wordlist must contain exactly %d words, found %d" % (WORD_COUNT, len(items))
+        )
+    if len(set(items)) != WORD_COUNT:
+        raise RecoveryError("wordlist contains duplicate entries")
+    for word in items:
+        if any(ch.isspace() for ch in word):
