@@ -50,3 +50,8 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(len(phrase), 12)
         self.assertTrue(validate_phrase(phrase, self.wordlist))
 
+        broken = list(phrase)
+        broken[-1] = self.wordlist.words[(self.wordlist.lookup(broken[-1]) + 1) % 2048]
+        self.assertFalse(validate_phrase(broken, self.wordlist))
+
+        repaired = repair_checksum(broken, self.wordlist)
