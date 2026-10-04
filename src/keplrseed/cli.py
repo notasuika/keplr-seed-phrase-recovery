@@ -39,3 +39,8 @@ def _emit(lines: List[str]) -> None:
         sys.stdout.write(line + "\n")
 
 
+def run(argv: Optional[List[str]] = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        wordlist = load_wordlist(args.wordlist)
