@@ -54,3 +54,8 @@ keplr-seed-phrase --wordlist words.txt search word1 ? word3 --limit 5
 
 ![Keplr Seed Phrase Recovery console log](docs/images/keplr-seed-view1-500dfa.webp)
 
+`validate` prints `valid` or `invalid` and exits non-zero on failure. `repair` prints the corrected phrase on a single line. `search` prints one candidate phrase per line in ascending wordlist order and reports `no candidate found` when nothing matches. Errors are written to standard error with a non-zero exit code.
+
+## Development
+
+```
