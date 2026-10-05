@@ -49,3 +49,8 @@ Search for one missing word:
 ```
 keplr-seed-phrase --wordlist words.txt search word1 ? word3 --limit 5
 ```
+
+## Output
+
+![Keplr Seed Phrase Recovery console log](docs/images/keplr-seed-view1-500dfa.webp)
+
