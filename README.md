@@ -59,3 +59,8 @@ keplr-seed-phrase --wordlist words.txt search word1 ? word3 --limit 5
 ## Development
 
 ```
+pyproject.toml
+src/keplrseed/__init__.py
+src/keplrseed/recovery.py
+src/keplrseed/cli.py
+tests/test_recovery.py
