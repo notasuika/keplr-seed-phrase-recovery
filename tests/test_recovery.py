@@ -55,3 +55,8 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(validate_phrase(broken, self.wordlist))
 
         repaired = repair_checksum(broken, self.wordlist)
+        self.assertEqual(repaired, phrase)
+        self.assertTrue(validate_phrase(repaired, self.wordlist))
+
+    def test_search_finds_single_missing_word(self):
+        phrase = _phrase_for_entropy(bytes(range(16)), self.wordlist)
