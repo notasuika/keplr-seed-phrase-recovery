@@ -60,3 +60,8 @@ def build_wordlist(words: Iterable[str]) -> Wordlist:
         raise RecoveryError("wordlist contains duplicate entries")
     for word in items:
         if any(ch.isspace() for ch in word):
+            raise RecoveryError("wordlist entry contains whitespace: %r" % word)
+    ordered = tuple(sorted(items))
+    return Wordlist(words=ordered, index={w: i for i, w in enumerate(ordered)})
+
+
