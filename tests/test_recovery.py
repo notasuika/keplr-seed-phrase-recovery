@@ -60,3 +60,8 @@ class RecoveryTests(unittest.TestCase):
 
     def test_search_finds_single_missing_word(self):
         phrase = _phrase_for_entropy(bytes(range(16)), self.wordlist)
+        masked = list(phrase)
+        masked[3] = "?"
+        found = list(find_missing_words(masked, self.wordlist))
+        self.assertIn(phrase, found)
+        self.assertTrue(all(validate_phrase(c, self.wordlist) for c in found))
