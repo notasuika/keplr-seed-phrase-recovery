@@ -44,3 +44,8 @@ def run(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
     try:
         wordlist = load_wordlist(args.wordlist)
+        words = normalize_phrase(" ".join(args.phrase))
+        if args.command == "validate":
+            ok = validate_phrase(words, wordlist)
+            _emit(["valid" if ok else "invalid"])
+            return 0 if ok else 1
