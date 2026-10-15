@@ -64,3 +64,8 @@ src/keplrseed/__init__.py
 src/keplrseed/recovery.py
 src/keplrseed/cli.py
 tests/test_recovery.py
+```
+
+Run the test suite and a syntax check with the standard library only:
+
+```
