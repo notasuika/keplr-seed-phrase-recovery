@@ -65,3 +65,8 @@ def build_wordlist(words: Iterable[str]) -> Wordlist:
     return Wordlist(words=ordered, index={w: i for i, w in enumerate(ordered)})
 
 
+def normalize_phrase(text: str) -> List[str]:
+    """Split a phrase into lowercase words, collapsing arbitrary whitespace."""
+    return [part for part in text.lower().split() if part]
+
+
