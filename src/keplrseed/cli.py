@@ -49,3 +49,8 @@ def run(argv: Optional[List[str]] = None) -> int:
             ok = validate_phrase(words, wordlist)
             _emit(["valid" if ok else "invalid"])
             return 0 if ok else 1
+        if args.command == "repair":
+            fixed = repair_checksum(words, wordlist)
+            _emit([" ".join(fixed)])
+            return 0
+        if args.command == "search":
