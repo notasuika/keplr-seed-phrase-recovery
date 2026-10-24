@@ -70,3 +70,8 @@ def normalize_phrase(text: str) -> List[str]:
     return [part for part in text.lower().split() if part]
 
 
+def _indices_to_bits(indices: Sequence[int]) -> str:
+    return "".join(format(i, "011b") for i in indices)
+
+
+def _bits_to_indices(bits: str) -> List[int]:
