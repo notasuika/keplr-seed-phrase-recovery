@@ -65,3 +65,9 @@ class RecoveryTests(unittest.TestCase):
         found = list(find_missing_words(masked, self.wordlist))
         self.assertIn(phrase, found)
         self.assertTrue(all(validate_phrase(c, self.wordlist) for c in found))
+
+        limited = list(find_missing_words(masked, self.wordlist, limit=1))
+        self.assertEqual(len(limited), 1)
+
+    def test_normalize_and_load_wordlist_file(self):
+        self.assertEqual(normalize_phrase("  Alpha   BRAVO\n"), ["alpha", "bravo"])
