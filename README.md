@@ -74,3 +74,8 @@ python3 -m compileall -q .
 ```
 
 ## Limitations
+
+- Only one unknown word is supported per search; multi-word gaps are rejected.
+- The tool does not derive addresses or check balances, so a valid checksum does not prove a phrase is the intended wallet.
+- Wordlist correctness is the caller's responsibility; a malformed list is rejected rather than repaired.
+- This project is provided under the MIT license without warranty. See [LICENSE](LICENSE).
