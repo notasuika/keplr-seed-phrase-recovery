@@ -54,3 +54,9 @@ def run(argv: Optional[List[str]] = None) -> int:
             _emit([" ".join(fixed)])
             return 0
         if args.command == "search":
+            limit = args.limit if args.limit and args.limit > 0 else None
+            found = 0
+            for candidate in find_missing_words(words, wordlist, limit=limit):
+                _emit([" ".join(candidate)])
+                found += 1
+            if found == 0:
