@@ -75,3 +75,8 @@ def _indices_to_bits(indices: Sequence[int]) -> str:
 
 
 def _bits_to_indices(bits: str) -> List[int]:
+    return [int(bits[i : i + 11], 2) for i in range(0, len(bits), 11)]
+
+
+def _split_entropy(bits: str, word_count: int) -> Tuple[str, str]:
+    checksum_len = CHECKSUM_BITS[word_count]
