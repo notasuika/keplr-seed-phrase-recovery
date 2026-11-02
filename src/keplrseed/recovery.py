@@ -80,3 +80,9 @@ def _bits_to_indices(bits: str) -> List[int]:
 
 def _split_entropy(bits: str, word_count: int) -> Tuple[str, str]:
     checksum_len = CHECKSUM_BITS[word_count]
+    entropy_len = len(bits) - checksum_len
+    return bits[:entropy_len], bits[entropy_len:]
+
+
+def _checksum_for(entropy_bits: str) -> str:
+    entropy = int(entropy_bits, 2).to_bytes(len(entropy_bits) // 8, "big")
