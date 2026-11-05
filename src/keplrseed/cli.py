@@ -60,3 +60,8 @@ def run(argv: Optional[List[str]] = None) -> int:
                 _emit([" ".join(candidate)])
                 found += 1
             if found == 0:
+                _emit(["no candidate found"])
+                return 1
+            return 0
+    except RecoveryError as exc:
+        sys.stderr.write("error: %s\n" % exc)
