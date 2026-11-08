@@ -86,3 +86,8 @@ def _split_entropy(bits: str, word_count: int) -> Tuple[str, str]:
 
 def _checksum_for(entropy_bits: str) -> str:
     entropy = int(entropy_bits, 2).to_bytes(len(entropy_bits) // 8, "big")
+    digest = hashlib.sha256(entropy).digest()
+    return format(digest[0], "08b")
+
+
+def _phrase_bits(words: Sequence[str], wordlist: Wordlist) -> str:
