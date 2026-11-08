@@ -91,3 +91,8 @@ def _checksum_for(entropy_bits: str) -> str:
 
 
 def _phrase_bits(words: Sequence[str], wordlist: Wordlist) -> str:
+    return _indices_to_bits([wordlist.lookup(word) for word in words])
+
+
+def validate_phrase(words: Sequence[str], wordlist: Wordlist) -> bool:
+    """Return True when ``words`` has a valid length, vocabulary and checksum."""
