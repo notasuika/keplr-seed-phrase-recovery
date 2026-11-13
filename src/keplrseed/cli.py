@@ -65,3 +65,8 @@ def run(argv: Optional[List[str]] = None) -> int:
             return 0
     except RecoveryError as exc:
         sys.stderr.write("error: %s\n" % exc)
+        return 2
+    return 2
+
+
+def main() -> None:
