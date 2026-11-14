@@ -71,3 +71,8 @@ class RecoveryTests(unittest.TestCase):
 
     def test_normalize_and_load_wordlist_file(self):
         self.assertEqual(normalize_phrase("  Alpha   BRAVO\n"), ["alpha", "bravo"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "words.txt"
+            path.write_text("\n".join(self.words) + "\n", encoding="utf-8")
+            loaded = load_wordlist(str(path))
+            self.assertEqual(len(loaded), 2048)
