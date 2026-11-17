@@ -96,3 +96,8 @@ def _phrase_bits(words: Sequence[str], wordlist: Wordlist) -> str:
 
 def validate_phrase(words: Sequence[str], wordlist: Wordlist) -> bool:
     """Return True when ``words`` has a valid length, vocabulary and checksum."""
+    if len(words) not in VALID_LENGTHS:
+        return False
+    try:
+        bits = _phrase_bits(words, wordlist)
+    except RecoveryError:
