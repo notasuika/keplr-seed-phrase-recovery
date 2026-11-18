@@ -76,3 +76,8 @@ class RecoveryTests(unittest.TestCase):
             path.write_text("\n".join(self.words) + "\n", encoding="utf-8")
             loaded = load_wordlist(str(path))
             self.assertEqual(len(loaded), 2048)
+            self.assertEqual(loaded.words, self.wordlist.words)
+
+
+if __name__ == "__main__":
+    unittest.main()
