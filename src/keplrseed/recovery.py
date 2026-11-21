@@ -106,3 +106,8 @@ def validate_phrase(words: Sequence[str], wordlist: Wordlist) -> bool:
     expected = _checksum_for(entropy_bits)[: len(checksum_bits)]
     return checksum_bits == expected
 
+
+def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> List[str]:
+    """Return a copy of ``words`` with the checksum bits recomputed.
+
+    The entropy bits are preserved; only the trailing checksum bits change.
