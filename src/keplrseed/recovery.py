@@ -101,3 +101,8 @@ def validate_phrase(words: Sequence[str], wordlist: Wordlist) -> bool:
     try:
         bits = _phrase_bits(words, wordlist)
     except RecoveryError:
+        return False
+    entropy_bits, checksum_bits = _split_entropy(bits, len(words))
+    expected = _checksum_for(entropy_bits)[: len(checksum_bits)]
+    return checksum_bits == expected
+
