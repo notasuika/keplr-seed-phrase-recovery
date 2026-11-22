@@ -111,3 +111,9 @@ def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> List[str]:
     """Return a copy of ``words`` with the checksum bits recomputed.
 
     The entropy bits are preserved; only the trailing checksum bits change.
+    """
+    if len(words) not in VALID_LENGTHS:
+        raise RecoveryError(
+            "phrase must have one of %s words, found %d"
+            % (", ".join(str(n) for n in VALID_LENGTHS), len(words))
+        )
