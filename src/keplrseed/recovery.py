@@ -117,3 +117,8 @@ def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> List[str]:
             "phrase must have one of %s words, found %d"
             % (", ".join(str(n) for n in VALID_LENGTHS), len(words))
         )
+    bits = _phrase_bits(words, wordlist)
+    entropy_bits, checksum_bits = _split_entropy(bits, len(words))
+    fixed = entropy_bits + _checksum_for(entropy_bits)[: len(checksum_bits)]
+    return [wordlist.words[i] for i in _bits_to_indices(fixed)]
+
