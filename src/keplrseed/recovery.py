@@ -122,3 +122,8 @@ def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> List[str]:
     fixed = entropy_bits + _checksum_for(entropy_bits)[: len(checksum_bits)]
     return [wordlist.words[i] for i in _bits_to_indices(fixed)]
 
+
+def find_missing_words(
+    words: Sequence[str],
+    wordlist: Wordlist,
+    limit: Optional[int] = None,
