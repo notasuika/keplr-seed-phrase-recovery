@@ -70,3 +70,8 @@ def run(argv: Optional[List[str]] = None) -> int:
 
 
 def main() -> None:
+    raise SystemExit(run())
+
+
+if __name__ == "__main__":
+    main()
