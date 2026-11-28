@@ -127,3 +127,8 @@ def find_missing_words(
     words: Sequence[str],
     wordlist: Wordlist,
     limit: Optional[int] = None,
+) -> Iterator[List[str]]:
+    """Yield candidate phrases that fill a single unknown word.
+
+    The unknown word may be marked with ``?`` or ``*``. Only candidates whose
+    checksum validates are produced, in ascending wordlist order.
