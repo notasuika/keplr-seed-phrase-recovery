@@ -132,3 +132,8 @@ def find_missing_words(
 
     The unknown word may be marked with ``?`` or ``*``. Only candidates whose
     checksum validates are produced, in ascending wordlist order.
+    """
+    if len(words) not in VALID_LENGTHS:
+        raise RecoveryError(
+            "phrase must have one of %s words, found %d"
+            % (", ".join(str(n) for n in VALID_LENGTHS), len(words))
