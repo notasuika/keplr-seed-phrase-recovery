@@ -142,3 +142,9 @@ def find_missing_words(
     if len(markers) != 1:
         raise RecoveryError("exactly one unknown word marker is required")
     slot = markers[0]
+    known = list(words)
+    produced = 0
+    for candidate in wordlist.words:
+        known[slot] = candidate
+        if validate_phrase(known, wordlist):
+            yield list(known)
