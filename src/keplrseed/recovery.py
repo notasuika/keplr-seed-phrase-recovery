@@ -137,3 +137,8 @@ def find_missing_words(
         raise RecoveryError(
             "phrase must have one of %s words, found %d"
             % (", ".join(str(n) for n in VALID_LENGTHS), len(words))
+        )
+    markers = [i for i, w in enumerate(words) if w in ("?", "*")]
+    if len(markers) != 1:
+        raise RecoveryError("exactly one unknown word marker is required")
+    slot = markers[0]
