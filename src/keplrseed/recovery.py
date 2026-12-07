@@ -148,3 +148,8 @@ def find_missing_words(
         known[slot] = candidate
         if validate_phrase(known, wordlist):
             yield list(known)
+            produced += 1
+            if limit is not None and produced >= limit:
+                return
+
+
