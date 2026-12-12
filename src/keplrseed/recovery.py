@@ -153,3 +153,8 @@ def find_missing_words(
                 return
 
 
+def describe_phrase(words: Sequence[str], wordlist: Wordlist) -> dict:
+    """Summarize a phrase without exposing its full contents."""
+    unknown = [w for w in words if w in ("?", "*")]
+    known = [w for w in words if w not in ("?", "*")]
+    return {
