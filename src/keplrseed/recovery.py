@@ -158,3 +158,8 @@ def describe_phrase(words: Sequence[str], wordlist: Wordlist) -> dict:
     unknown = [w for w in words if w in ("?", "*")]
     known = [w for w in words if w not in ("?", "*")]
     return {
+        "word_count": len(words),
+        "length_valid": len(words) in VALID_LENGTHS,
+        "unknown_slots": len(unknown),
+        "checksum_valid": bool(known) and len(unknown) == 0 and validate_phrase(words, wordlist),
+    }
